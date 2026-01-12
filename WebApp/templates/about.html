@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Bone Marrow Cancer Detection — About</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="bone marrow, leukemia, lymphoma, myeloma, histopathology, CNN, deep learning" name="keywords">
+    <meta content="About the Bone Marrow Cancer Detection project: dataset, approach, clinical context, and limitations." name="description">
+
+    <!-- Favicon -->
+    <link href="{{ url_for('static', filename='img/favicon.ico') }}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{{ url_for('static', filename='lib/animate/animate.min.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css')}}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{{ url_for('static', filename='css/style.css')}}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="{{ url_for('home') }}" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <h2 class="m-0 text-primary"><i class="fa fa-dna me-3"></i>Bone Marrow Cancer Detection</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="{{ url_for('home') }}" class="nav-item nav-link">Home</a>
+                <a href="{{ url_for('about') }}" class="nav-item nav-link active">About</a>
+                <a href="{{ url_for('contact') }}" class="nav-item nav-link">Detections</a>
+            </div>
+            <a href="{{ url_for('login') }}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Log Out<i class="fa fa-arrow-right ms-3"></i></a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">About the Project</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="{{ url_for('home') }}">Home</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">About</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Service/Highlights Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item text-center pt-3">
+                        <div class="p-4">
+                            <i class="fa fa-3x fa-microscope text-primary mb-4"></i>
+                            <h5 class="mb-3">What is this?</h5>
+                            <p>This app screens bone marrow smear images and classifies them into <strong>Leukemia</strong>, <strong>Lymphoma</strong>, or <strong>Myeloma</strong> using a lightweight 3-block CNN trained on your dataset.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item text-center pt-3">
+                        <div class="p-4">
+                            <i class="fa fa-3x fa-project-diagram text-primary mb-4"></i>
+                            <h5 class="mb-3">How it works</h5>
+                            <p>Images are converted to RGB, resized to 224×224, normalized, and passed through the CNN (Conv→Pool×3 → Dense). The model returns class probabilities for decision support.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item text-center pt-3">
+                        <div class="p-4">
+                            <i class="fa fa-3x fa-user-md text-primary mb-4"></i>
+                            <h5 class="mb-3">Clinical context</h5>
+                            <p>This is a research tool only. It does <em>not</em> replace microscopy, immunophenotyping, cytogenetics, or clinical judgment. Always confirm with a hematologist.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item text-center pt-3">
+                        <div class="p-4">
+                            <i class="fa fa-3x fa-layer-group text-primary mb-4"></i>
+                            <h5 class="mb-3">Pipeline</h5>
+                            <ul class="mb-0 text-start" style="list-style: disc; margin-left: 1.1rem;">
+                                <li>Data ingestion (TIFF/JPG/PNG)</li>
+                                <li>Preprocessing & augmentation</li>
+                                <li>3-block CNN inference</li>
+                                <li>Class & confidence output</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- row -->
+        </div>
+    </div>
+    <!-- Service/Highlights End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <!-- Replace with a relevant image in /static/img/ -->
+                        <img class="img-fluid position-absolute w-100 h-100" src="{{ url_for('static', filename='img/bone_marrow_slide.jpg') }}" alt="Bone marrow slide" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">About</h6>
+                    <h1 class="mb-4">Bone Marrow Cancer Detection</h1>
+                    <p class="mb-4">
+                        The system is trained on your local dataset with three class folders:
+                        <strong>Lukemia</strong>, <strong>Lymphoma</strong>, and <strong>Myeloma Cancer</strong>.
+                        Images are decoded safely (including multi-page TIFFs), resized, and normalized before detection.
+                    </p>
+                    <p class="mb-4">
+                        The model uses three convolutional blocks (16/32/64 filters) with max pooling, followed by a 128-unit dense layer and a softmax head. We apply on-the-fly augmentation (flip, rotation, zoom, contrast) to improve generalization.
+                    </p>
+                    <div class="row gy-2 gx-4 mb-4">
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-check text-primary me-2"></i>TIFF-safe preprocessing (Pillow)</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-check text-primary me-2"></i>Consistent 224×224 input</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-check text-primary me-2"></i>Lightweight CNN (fast inference)</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-check text-primary me-2"></i>Probability & confidence display</p>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary py-3 px-5 mt-2" href="{{ url_for('contact') }}">Try a Detection</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Optional: Disease Cards -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Leukemia</h5>
+                            <p class="card-text">Group of blood cancers originating in bone marrow, producing abnormal white blood cells. Common signs: fatigue, infections, bruising.</p>
+                            <a class="btn btn-outline-primary btn-sm" target="_blank" href="https://www.cancer.gov/types/leukemia">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Lymphoma</h5>
+                            <p class="card-text">Cancers of the lymphatic system affecting lymphocytes; can involve marrow, nodes, spleen. Signs: swollen nodes, fever, weight loss.</p>
+                            <a class="btn btn-outline-primary btn-sm" target="_blank" href="https://www.cancer.gov/types/lymphoma">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Myeloma</h5>
+                            <p class="card-text">Cancer of plasma cells in the marrow; may cause bone pain, anemia, high calcium. Signs: fatigue, fractures, recurrent infections.</p>
+                            <a class="btn btn-outline-primary btn-sm" target="_blank" href="https://www.cancer.gov/types/myeloma">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col">
+                    <small class="text-muted">Disclaimer: This application is for research and education only; it is not a medical device and does not provide diagnoses.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='lib/wow/wow.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/easing/easing.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/waypoints/waypoints.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/owlcarousel/owl.carousel.min.js') }}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
